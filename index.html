@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Spin the arrow to pick a player, then choose Truth or Dare! A beautiful neon-themed party game spinner." />
+    <meta name="theme-color" content="#09081a" />
+    <title>Truth or Dare — Neon Spinner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <div id="app">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="neon-svg-glow"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <h1><span>Truth or Dare</span></h1>
+        </div>
+        
+        <div class="mode-toggle-container">
+          <button id="mode-all-btn" class="mode-btn active" data-mode="all">
+            All Players
+          </button>
+          <button id="mode-left-btn" class="mode-btn" data-mode="left">
+            Who's Left
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Sidebar Management -->
+        <section class="sidebar-panel glass-card">
+          <div class="sidebar-tabs">
+            <button id="tab-names-btn" class="sidebar-tab-btn active" data-tab="names">
+              Players
+            </button>
+            <button id="tab-truths-btn" class="sidebar-tab-btn" data-tab="truths">
+              Truths
+            </button>
+            <button id="tab-dares-btn" class="sidebar-tab-btn" data-tab="dares">
+              Dares
+            </button>
+          </div>
+
+          <!-- Panel 1: Names -->
+          <div id="names-panel" class="tab-panel">
+            <form id="add-name-form" class="add-form">
+              <div class="input-wrapper">
+                <input 
+                  type="text" 
+                  id="name-input" 
+                  placeholder="Enter a player name..." 
+                  autocomplete="off"
+                  maxlength="25"
+                  required
+                />
+                <button type="submit" class="add-btn" aria-label="Add Name">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+            </form>
+
+            <div class="list-controls">
+              <button id="shuffle-btn" class="control-btn btn-secondary" title="Shuffle names position">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                Shuffle
+              </button>
+              <button id="clear-btn" class="control-btn btn-danger" title="Clear all names">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                Clear All
+              </button>
+            </div>
+
+            <div class="names-list-section">
+              <h3 class="section-title">
+                <span id="active-list-title">Active Players</span> 
+                <span id="active-count" class="badge">0</span>
+              </h3>
+              <div id="names-list" class="names-list scrollbar-custom">
+              </div>
+            </div>
+
+            <div id="whos-left-subpanel" class="whos-left-subpanel hidden-fade">
+              <div class="separator"></div>
+              <div class="subpanel-header">
+                <h3 class="section-title">Eliminated (<span id="eliminated-count">0</span>)</h3>
+                <button id="reset-round-btn" class="reset-round-btn">
+                  Reset Round
+                </button>
+              </div>
+              <div id="eliminated-list" class="eliminated-list scrollbar-custom">
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Truths -->
+          <div id="truths-panel" class="tab-panel hidden-panel">
+            <form id="add-truth-form" class="add-form">
+              <div class="input-wrapper">
+                <input 
+                  type="text" 
+                  id="truth-input" 
+                  placeholder="Add a Truth question..." 
+                  autocomplete="off"
+                  required
+                />
+                <button type="submit" class="add-btn" aria-label="Add Truth">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+            </form>
+
+            <div class="list-controls">
+              <button id="reset-truths-btn" class="control-btn btn-secondary" title="Restore default truths">
+                Reset Defaults
+              </button>
+              <button id="clear-truths-btn" class="control-btn btn-danger" title="Clear all truths">
+                Clear All
+              </button>
+            </div>
+
+            <div class="names-list-section">
+              <h3 class="section-title">
+                <span>Truth Questions</span> 
+                <span id="truths-count" class="badge">0</span>
+              </h3>
+              <div id="truths-list" class="names-list scrollbar-custom">
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Dares -->
+          <div id="dares-panel" class="tab-panel hidden-panel">
+            <form id="add-dare-form" class="add-form">
+              <div class="input-wrapper">
+                <input 
+                  type="text" 
+                  id="dare-input" 
+                  placeholder="Add a Dare task..." 
+                  autocomplete="off"
+                  required
+                />
+                <button type="submit" class="add-btn" aria-label="Add Dare">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+            </form>
+
+            <div class="list-controls">
+              <button id="reset-dares-btn" class="control-btn btn-secondary" title="Restore default dares">
+                Reset Defaults
+              </button>
+              <button id="clear-dares-btn" class="control-btn btn-danger" title="Clear all dares">
+                Clear All
+              </button>
+            </div>
+
+            <div class="names-list-section">
+              <h3 class="section-title">
+                <span>Dare Challenges</span> 
+                <span id="dares-count" class="badge">0</span>
+              </h3>
+              <div id="dares-list" class="names-list scrollbar-custom">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spinner Area -->
+        <section class="spinner-panel">
+          <div class="wheel-outer-wrapper">
+            <div id="wheel-container" class="wheel-container">
+              <svg id="wheel-svg" class="wheel-svg" viewBox="0 0 500 500">
+                <defs>
+                  <radialGradient id="wheel-center-depth" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#05040e" stop-opacity="1" />
+                    <stop offset="70%" stop-color="#05040e" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#05040e" stop-opacity="0" />
+                  </radialGradient>
+                  
+                  <linearGradient id="grad-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(0, 240, 255, 0.28)" />
+                    <stop offset="100%" stop-color="rgba(0, 240, 255, 0.03)" />
+                  </linearGradient>
+                  <linearGradient id="grad-cyan-active" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(0, 240, 255, 0.6)" />
+                    <stop offset="100%" stop-color="rgba(0, 240, 255, 0.15)" />
+                  </linearGradient>
+                  
+                  <linearGradient id="grad-magenta" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255, 0, 127, 0.28)" />
+                    <stop offset="100%" stop-color="rgba(255, 0, 127, 0.03)" />
+                  </linearGradient>
+                  <linearGradient id="grad-magenta-active" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255, 0, 127, 0.6)" />
+                    <stop offset="100%" stop-color="rgba(255, 0, 127, 0.15)" />
+                  </linearGradient>
+
+                  <linearGradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(125, 18, 255, 0.28)" />
+                    <stop offset="100%" stop-color="rgba(125, 18, 255, 0.03)" />
+                  </linearGradient>
+                  <linearGradient id="grad-purple-active" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(125, 18, 255, 0.6)" />
+                    <stop offset="100%" stop-color="rgba(125, 18, 255, 0.15)" />
+                  </linearGradient>
+
+                  <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(57, 255, 20, 0.28)" />
+                    <stop offset="100%" stop-color="rgba(57, 255, 20, 0.03)" />
+                  </linearGradient>
+                  <linearGradient id="grad-green-active" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(57, 255, 20, 0.6)" />
+                    <stop offset="100%" stop-color="rgba(57, 255, 20, 0.15)" />
+                  </linearGradient>
+
+                  <filter id="rim-glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+
+                <circle cx="250" cy="250" r="245" class="wheel-outer-rim" filter="url(#rim-glow)" />
+                <circle cx="250" cy="250" r="239" class="wheel-inner-rim" />
+                <circle cx="250" cy="250" r="234" class="wheel-ticks-rim" stroke-dasharray="6, 12" />
+
+                <g id="wheel-sectors-group"></g>
+
+                <circle cx="250" cy="250" r="130" fill="url(#wheel-center-depth)" pointer-events="none" />
+                <circle cx="250" cy="250" r="50" class="wheel-hub-rim" />
+              </svg>
+
+              <div id="wheel-labels" class="wheel-labels"></div>
+
+              <div id="arrow-container" class="arrow-container">
+                <svg id="arrow-svg" class="arrow-svg" viewBox="0 0 100 160">
+                  <defs>
+                    <linearGradient id="arrow-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#ff007f" />
+                      <stop offset="50%" stop-color="#7000ff" />
+                      <stop offset="100%" stop-color="#00f0ff" />
+                    </linearGradient>
+                    <filter id="arrow-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                      <drop-shadow dx="0" dy="4" stdDeviation="6" flood-color="#7000ff" flood-opacity="0.6"/>
+                    </filter>
+                  </defs>
+                  <path d="M 50 5 L 20 80 L 42 72 L 42 155 L 58 155 L 58 72 L 80 80 Z" fill="url(#arrow-gradient)" filter="url(#arrow-shadow)" />
+                  <path d="M 50 12 L 28 75 L 45 68 L 45 150 L 55 150 L 55 68 L 72 75 Z" fill="rgba(255, 255, 255, 0.12)" />
+                </svg>
+
+                <div class="spin-btn-cyber-ring"></div>
+
+                <button id="spin-btn" class="spin-btn" aria-label="Spin Wheel">
+                  <span class="spin-text">SPIN</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Winner Modal -->
+      <div id="winner-modal" class="modal-overlay hidden-fade">
+        <div class="modal-content glass-card">
+          <div class="modal-glow"></div>
+          <div class="modal-header-icon">
+            <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="neon-magenta-stroke"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+          </div>
+          <h2 class="modal-title">Selected Player</h2>
+          
+          <div class="winner-display-box">
+            <span id="winner-name" class="winner-name">Player</span>
+          </div>
+
+          <div id="modal-choices-section" class="modal-choices-section">
+            <p class="choice-prompt-text">Choose your fate</p>
+            <div class="choice-buttons-group">
+              <button id="modal-truth-btn" class="choice-large-btn truth-btn-glow">
+                TRUTH
+              </button>
+              <button id="modal-dare-btn" class="choice-large-btn dare-btn-glow">
+                DARE
+              </button>
+            </div>
+          </div>
+
+          <div id="modal-reveal-section" class="modal-reveal-section hidden-panel">
+            <div id="challenge-card" class="challenge-card">
+              <h3 id="challenge-type" class="challenge-type">TRUTH</h3>
+              <p id="challenge-text" class="challenge-text">Sample question?</p>
+            </div>
+          </div>
+
+          <div id="modal-mode-info" class="modal-mode-info"></div>
+
+          <div class="modal-actions">
+            <button id="modal-spin-again-btn" class="modal-btn-primary">
+              Spin Again
+            </button>
+            <button id="modal-close-btn" class="modal-btn-secondary">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
