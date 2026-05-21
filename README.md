@@ -2,8 +2,7 @@
 
 A small, browser-based Truth & Dare game built with vanilla HTML/CSS/JS and Vite for development.
 
-**Demo:** Open [index.html](index.html) in a browser or run the development server.
-
+**Preview:** Open [Truth and Dare](https://truth-and-dare-6zuv.onrender.com/) in a browser.
 **Features**
 - **Randomized prompts:** Truth and Dare prompts selected at random.
 - **Lightweight:** No backend required; works entirely in the browser.
